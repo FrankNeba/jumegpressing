@@ -134,12 +134,16 @@ p + p {
 }
 
 .burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
   background: var(--soft-2);
   border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.45rem 1.05rem;
+  border-radius: 12px;
   font: inherit;
-  font-weight: 600;
   color: var(--teal-d);
   cursor: pointer;
 }
@@ -874,18 +878,21 @@ p + p {
   right: 1.15rem;
   bottom: 1.15rem;
   z-index: 30;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
   background: #25d366;
-  color: #073b1b;
-  font-weight: 800;
+  color: #ffffff;
   text-decoration: none;
-  padding: 0.82rem 1.3rem;
-  border-radius: 999px;
+  border-radius: 50%;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
-  transition: transform 0.15s ease;
+  transition: transform 0.15s ease, background 0.15s ease;
 }
 
 .fab:hover {
   transform: translateY(-2px);
+  background: #20bd5a;
 }
 
 /* Responsive Breakpoints */
