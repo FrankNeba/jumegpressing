@@ -3,18 +3,18 @@ import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import DeliverySection from "@/components/sections/DeliverySection";
+import { pageOpenGraph } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pickup, Delivery & Online Order — Bamenda & Bambili",
   description:
     "Book laundry pickup and delivery across Bamenda and Bambili. Delivery from 500 frs, free for regular customers. Cash and mobile money accepted.",
   alternates: { canonical: "/delivery" },
-  openGraph: {
-    title: "Pickup & Delivery in Bamenda and Bambili | Jumeg Pressing",
-    description:
-      "Schedule laundry pickup or delivery across Bamenda and Bambili in seconds via WhatsApp.",
-    url: "/delivery",
-  },
+  openGraph: pageOpenGraph(
+    "Pickup & Delivery in Bamenda and Bambili | Jumeg Pressing",
+    "Schedule laundry pickup or delivery across Bamenda and Bambili in seconds via WhatsApp.",
+    "/delivery",
+  ),
 };
 
 export default function Delivery() {

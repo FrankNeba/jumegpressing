@@ -2,10 +2,18 @@
 export type GalleryItem = { type: "image" | "video"; src: string; alt: string };
 export type Service = { title: string; text: string };
 
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "https://jumegpressing.com");
+
 export const site = {
   name: "Jumeg Pressing",
   tagline: "Fresh clothes, fresh life.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://jumegpressing.com").replace(/\/$/, ""),
+  url: rawSiteUrl.replace(/\/$/, ""),
   since: 2009,
   address: "Ghana Street, Nkwen, Bamenda (opposite Vilen Pharmacy)",
   areaServed: ["Bamenda", "Nkwen", "Bambili", "Bafoussam"],
@@ -71,3 +79,23 @@ export const gallery: GalleryItem[] = [
 
 export const waLink = (text = "Hello Jumeg Pressing, I would like to place an order."): string =>
   `https://wa.me/${site.whatsapp[0].number}?text=${encodeURIComponent(text)}`;
+
+export const defaultOgImage = {
+  url: "/images/flyer-2.jpg",
+  width: 707,
+  height: 1000,
+  type: "image/jpeg",
+  alt: "Jumeg Pressing laundry and dry cleaning services in Bamenda",
+};
+
+export function pageOpenGraph(title: string, description: string, url: string) {
+  return {
+    type: "website" as const,
+    locale: "en_CM",
+    siteName: site.name,
+    url,
+    title,
+    description,
+    images: [defaultOgImage],
+  };
+}

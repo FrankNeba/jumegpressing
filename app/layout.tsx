@@ -3,7 +3,7 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { LocalBusinessJsonLd } from "@/components/JsonLd";
-import { site, waLink } from "@/lib/site";
+import { defaultOgImage, site, waLink } from "@/lib/site";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -44,14 +44,7 @@ export const metadata: Metadata = {
     title: "Jumeg Pressing | Laundry, Ironing & Dry Cleaning in Bamenda",
     description:
       "Fresh clothes, fresh life. Washing, ironing, dry cleaning, carpets and wedding gowns in Nkwen, Bamenda since 2009. Free pickup for regular clients.",
-    images: [
-      {
-        url: "/images/flyer-2.jpg",
-        width: 707,
-        height: 1000,
-        alt: "Jumeg Pressing laundry and dry cleaning services in Bamenda",
-      },
-    ],
+    images: [defaultOgImage],
   },
   twitter: {
     card: "summary_large_image",

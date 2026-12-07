@@ -3,18 +3,18 @@ import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import FaqSection from "@/components/sections/FaqSection";
+import { pageOpenGraph } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "FAQ & Customer Policies — Pricing, Turnaround & Guarantee",
   description:
     "Answers to common questions about Jumeg Pressing in Bamenda: prices from 500 frs, 6–24h express service, discounts, delivery areas, mobile money, and 10x receipt protection.",
   alternates: { canonical: "/faq" },
-  openGraph: {
-    title: "FAQ & Customer Policies | Jumeg Pressing Bamenda",
-    description:
-      "Pricing, turnaround times, delivery areas, payment methods, and garment protection policy.",
-    url: "/faq",
-  },
+  openGraph: pageOpenGraph(
+    "FAQ & Customer Policies | Jumeg Pressing Bamenda",
+    "Pricing, turnaround times, delivery areas, payment methods, and garment protection policy.",
+    "/faq",
+  ),
 };
 
 export default function Faq() {
